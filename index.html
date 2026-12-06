@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wini Cakes · Tortas personalizadas y quesillos</title>
+  <meta name="description" content="Tortas personalizadas y quesillos hechos en casa. Delivery en los Valles del Tuy y Caracas. Pedidos por WhatsApp.">
+  <meta name="theme-color" content="#B3264A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ============ PORTADA ============ -->
+  <header class="hero">
+    <div class="hero__text">
+      <p class="hero__hello">¡Hola! Soy Wini 👋</p>
+      <h1 class="logo">Wini <span>Cakes</span></h1>
+      <p class="hero__tagline">Tortas personalizadas y quesillos hechos en casa, con el sabor de siempre y el detalle que tu celebración merece.</p>
+      <div class="hero__actions">
+        <a href="#pedido" class="btn btn--primary">Hacer mi pedido</a>
+        <a href="#" class="btn btn--ghost js-wa-simple">Escribir por WhatsApp</a>
+      </div>
+      <p class="hero__zone">📍 Valles del Tuy y Caracas · 🛵 Delivery</p>
+    </div>
+
+    <figure class="hero__art">
+      <div class="hero__circle" aria-hidden="true"></div>
+      <img src="img/torta-lila.webp" alt="Torta decorada con rosas lilas hecha por Wini" width="800" height="877">
+      <figcaption class="sticker">hecho<br>en casa</figcaption>
+    </figure>
+  </header>
+
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q 50 0 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20 V40 H0Z" fill="#F7D6DC"/></svg>
+
+  <main>
+    <!-- ============ PRODUCTOS ============ -->
+    <section class="section section--pink" id="productos">
+      <h2 class="section__title">Lo que horneo <span class="scribble">con cariño</span></h2>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card__img">
+            <img src="img/torta-corte.webp" alt="Torta cortada mostrando bizcocho esponjoso relleno de crema y fresas" loading="lazy" width="900" height="900">
+          </div>
+          <div class="card__body">
+            <h3>Tortas personalizadas</h3>
+            <p>Para cumpleaños, baby shower, aniversarios o “porque sí”. Tú me dices la idea y la llevamos a la torta.</p>
+            <ul class="tags">
+              <li>Vainilla</li><li>Chocolate</li><li>Tres leches</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__img">
+            <img src="img/quesillo.webp" alt="Quesillo con caramelo recién desmoldado" loading="lazy" width="900" height="900">
+          </div>
+          <div class="card__body">
+            <h3>Quesillos</h3>
+            <p>Cremosito, con su caramelo bien hecho y sin huequitos de más. El de toda la vida.</p>
+            <ul class="tags">
+              <li>Entero</li><li>Medio</li><li>Porciones</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__img card__img--postre" role="img" aria-label="Foto de postres (pendiente)">
+            <span>Foto pronto 📸</span>
+          </div>
+          <div class="card__body">
+            <h3>Postres</h3>
+            <p>Opciones dulces para compartir en la casa, la oficina o para dar un detalle.</p>
+            <ul class="tags">
+              <li>Por encargo</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CÓMO PEDIR ============ -->
+    <section class="section" id="como-pedir">
+      <h2 class="section__title">¿Cómo <span class="scribble">pido?</span></h2>
+      <ol class="steps">
+        <li><b>Escríbeme</b> con tu idea, la fecha y para cuántas personas.</li>
+        <li><b>Te cotizo</b> y apartamos la fecha con un abono.</li>
+        <li><b>Horneo</b> tu pedido fresquito para el día acordado.</li>
+        <li><b>Te lo llevo</b> en moto o lo retiras, como prefieras.</li>
+      </ol>
+      <p class="note">✏️ Las tortas personalizadas se piden con mínimo <b>3 días</b> de anticipación.</p>
+    </section>
+
+    <!-- ============ FORMULARIO DE PEDIDO ============ -->
+    <section class="section section--pink" id="pedido">
+      <h2 class="section__title">Arma tu <span class="scribble">pedido</span></h2>
+      <p class="section__lead">Llena esto y se abre WhatsApp con tu mensaje listo. Así no se nos escapa ningún detalle.</p>
+
+      <form class="order" id="orderForm" novalidate>
+        <label>Tu nombre
+          <input type="text" name="nombre" required autocomplete="given-name" placeholder="Ej: María">
+        </label>
+
+        <label>¿Qué quieres?
+          <select name="producto" required>
+            <option value="">Elige una opción</option>
+            <option>Torta personalizada</option>
+            <option>Quesillo</option>
+            <option>Postre</option>
+          </select>
+        </label>
+
+        <div class="row">
+          <label>¿Para cuántas personas?
+            <input type="number" name="personas" min="1" placeholder="Ej: 20">
+          </label>
+          <label>¿Para qué fecha?
+            <input type="date" name="fecha" required>
+          </label>
+        </div>
+
+        <label>Sabor o idea (opcional)
+          <textarea name="detalle" rows="3" placeholder="Ej: chocolate, temática de mariposas, colores rosado y blanco"></textarea>
+        </label>
+
+        <fieldset>
+          <legend>Entrega</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="entrega" value="Delivery" checked><span>🛵 Delivery</span></label>
+            <label class="chip"><input type="radio" name="entrega" value="Retiro"><span>🏠 Lo retiro</span></label>
+          </div>
+        </fieldset>
+
+        <label class="js-zona">Zona
+          <select name="zona">
+            <option value="">Elige tu zona</option>
+            <optgroup label="Valles del Tuy">
+              <option>Charallave</option>
+              <option>Cúa</option>
+              <option>Ocumare del Tuy</option>
+              <option>Santa Teresa del Tuy</option>
+              <option>Santa Lucía del Tuy</option>
+              <option>Yare</option>
+            </optgroup>
+            <optgroup label="Caracas">
+              <option>Caracas (indicar sector)</option>
+            </optgroup>
+          </select>
+        </label>
+
+        <fieldset>
+          <legend>¿Cómo vas a pagar?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="pago" value="Pago Móvil" checked><span>📱 Pago Móvil</span></label>
+            <label class="chip"><input type="radio" name="pago" value="Efectivo"><span>💵 Efectivo</span></label>
+          </div>
+        </fieldset>
+
+        <p class="form-error" id="formError" role="alert"></p>
+        <button type="submit" class="btn btn--primary btn--full">Enviar pedido por WhatsApp</button>
+      </form>
+    </section>
+
+    <!-- ============ ENTREGAS Y PAGOS ============ -->
+    <section class="section" id="info">
+      <div class="info">
+        <div class="info__box">
+          <h3>🛵 Delivery</h3>
+          <p>Llevamos tu pedido en moto a los <b>Valles del Tuy</b> y <b>Caracas</b>. El costo depende de la zona, te lo digo al cotizar.</p>
+        </div>
+        <div class="info__box">
+          <h3>💳 Pagos</h3>
+          <p><b>Pago Móvil</b> y <b>efectivo</b>. Los datos para el Pago Móvil te los envío por WhatsApp al confirmar el pedido.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="logo logo--small">Wini <span>Cakes</span></p>
+    <div class="footer__links">
+      <a href="#" class="js-wa-simple">WhatsApp</a>
+      <a href="https://instagram.com/winicakes" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="footer__small">Hecho con amor en los Valles del Tuy 🍓</p>
+  </footer>
+
+  <a href="#" class="wa-float js-wa-simple" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.4 16 26.4zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.1 2.9 1.1 3.5.9 4.1.9.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.3-.3-.4-.7-.5z"/></svg>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
