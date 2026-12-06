@@ -6,6 +6,14 @@
 const WHATSAPP = "584241388244";
 const DIAS_MINIMOS = 3; // anticipación mínima para pedidos
 
+// Precio de referencia del delivery ("desde"). Escribe solo el número.
+// Mientras quede en null, la página dice "te lo confirmo al cotizar".
+const DELIVERY = {
+  moneda: "$",
+  vallesDelTuy: null, // ej: 2
+  caracas: null,      // ej: 8
+};
+
 const waLink = (texto) =>
   `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 
@@ -38,6 +46,26 @@ form.querySelectorAll('input[name="entrega"]').forEach((r) =>
   })
 );
 
+// ---------- Precio del delivery ----------
+const precio = (n) => (n == null ? null : `${DELIVERY.moneda}${n}`);
+const hayPrecios = DELIVERY.vallesDelTuy != null || DELIVERY.caracas != null;
+if (hayPrecios) {
+  const partes = [];
+  if (DELIVERY.vallesDelTuy != null) partes.push(`desde ${precio(DELIVERY.vallesDelTuy)} en los Valles del Tuy`);
+  if (DELIVERY.caracas != null) partes.push(`desde ${precio(DELIVERY.caracas)} en Caracas`);
+  const texto = `Delivery ${partes.join(" y ")}. El monto exacto depende del sector.`;
+  document.querySelectorAll(".js-delivery-texto").forEach((el) => (el.textContent = texto));
+}
+const hint = document.getElementById("deliveryHint");
+form.zona.addEventListener("change", () => {
+  const z = form.zona.value;
+  if (!z) return (hint.textContent = "");
+  const n = z.startsWith("Caracas") ? DELIVERY.caracas : DELIVERY.vallesDelTuy;
+  hint.textContent = n == null
+    ? "🛵 El costo del delivery te lo confirmo al cotizar."
+    : `🛵 Delivery a ${z.replace(" (indicar sector)", "")}: desde ${precio(n)}`;
+});
+
 const formatearFecha = (iso) => {
   const [y, m, d] = iso.split("-").map(Number);
   return new Date(y, m - 1, d).toLocaleDateString("es-VE", {
@@ -65,7 +93,7 @@ form.addEventListener("submit", (e) => {
     `¡Hola Wini! 🍓 Soy *${datos.nombre.trim()}* y quiero hacer un pedido:`,
     "",
     `🎂 *Producto:* ${datos.producto}`,
-    datos.personas && `👥 *Personas:* ${datos.personas}`,
+    datos.personas && `👥 *Personas:* ${datos.personas} (aprox.)`,
     `📅 *Fecha:* ${formatearFecha(datos.fecha)}`,
     datos.detalle.trim() && `✏️ *Detalle:* ${datos.detalle.trim()}`,
     `🛵 *Entrega:* ${datos.entrega}${datos.entrega === "Delivery" ? ` – ${datos.zona.replace(" (indicar sector)", "")}` : ""}`,

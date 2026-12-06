@@ -245,6 +245,7 @@ a { color: inherit; }
   box-shadow: var(--sombra);
 }
 .order label, .order legend { display: grid; gap: .35rem; font-weight: 700; font-size: .95rem; }
+.order legend { display: block; }
 .order fieldset { border: 0; }
 .order legend { margin-bottom: .4rem; }
 .row { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; align-items: end; }
@@ -410,6 +411,12 @@ textarea { resize: vertical; }
 .faq details p { padding: 0 1.2rem 1.1rem; color: var(--tinta-suave); }
 .faq details[open] p { animation: abrir .3s ease; }
 @keyframes abrir { from { opacity: 0; transform: translateY(-6px); } }
+
+/* ---------- Chips de personas y pista de delivery ---------- */
+.legend-hint { font-weight: 600; color: var(--tinta-suave); font-size: .85em; }
+.order .chips .chip span { padding: .55rem .9rem; }
+.hint { font-weight: 600; font-size: .88rem; color: var(--frambuesa-osc); min-height: 1.2em; }
+.hint:empty { display: none; }
 
 /* ---------- Confirmación del formulario ---------- */
 .form-ok {

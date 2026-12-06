@@ -164,14 +164,20 @@
           </select>
         </label>
 
-        <div class="row">
-          <label>¿Para cuántas personas?
-            <input type="number" name="personas" min="1" placeholder="Ej: 20">
-          </label>
-          <label>¿Para qué fecha?
-            <input type="date" name="fecha" required>
-          </label>
-        </div>
+        <fieldset>
+          <legend>¿Para cuántas personas? <span class="legend-hint">(aprox.)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="personas" value="6 a 8"><span>6–8</span></label>
+            <label class="chip"><input type="radio" name="personas" value="10 a 12"><span>10–12</span></label>
+            <label class="chip"><input type="radio" name="personas" value="15 a 20"><span>15–20</span></label>
+            <label class="chip"><input type="radio" name="personas" value="25 a 30"><span>25–30</span></label>
+            <label class="chip"><input type="radio" name="personas" value="más de 30"><span>Más de 30</span></label>
+          </div>
+        </fieldset>
+
+        <label>¿Para qué fecha?
+          <input type="date" name="fecha" required>
+        </label>
 
         <label>Sabor o idea (opcional)
           <textarea name="detalle" rows="3" placeholder="Ej: chocolate, temática de mariposas, colores rosado y blanco"></textarea>
@@ -200,6 +206,7 @@
               <option>Caracas (indicar sector)</option>
             </optgroup>
           </select>
+          <span class="hint" id="deliveryHint" aria-live="polite"></span>
         </label>
 
         <label class="js-zona">Sector o punto de referencia
@@ -238,7 +245,7 @@
         </details>
         <details class="reveal">
           <summary>¿Hasta dónde llega el delivery?</summary>
-          <p>Llevamos en moto a los <b>Valles del Tuy</b> (Charallave, Cúa, Ocumare, Santa Teresa, Santa Lucía y Yare) y a <b>Caracas</b>. El costo depende de la zona y te lo digo al cotizar. También puedes retirarlo.</p>
+          <p>Llevamos en moto a los <b>Valles del Tuy</b> (Charallave, Cúa, Ocumare, Santa Teresa, Santa Lucía y Yare) y a <b>Caracas</b>. <span class="js-delivery-texto">El costo depende de la zona y te lo digo al cotizar.</span> También puedes retirarlo.</p>
         </details>
         <details class="reveal">
           <summary>¿Cómo conservo la torta o el quesillo?</summary>
@@ -256,7 +263,7 @@
       <div class="info">
         <div class="info__box reveal">
           <h3>🛵 Delivery</h3>
-          <p>Llevamos tu pedido en moto a los <b>Valles del Tuy</b> y <b>Caracas</b>. El costo depende de la zona, te lo digo al cotizar.</p>
+          <p>Llevamos tu pedido en moto a los <b>Valles del Tuy</b> y <b>Caracas</b>. <span class="js-delivery-texto">El costo depende de la zona, te lo digo al cotizar.</span></p>
         </div>
         <div class="info__box reveal">
           <h3>💳 Pagos</h3>
