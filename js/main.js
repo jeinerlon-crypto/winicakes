@@ -19,7 +19,7 @@ document.querySelectorAll(".js-wa-simple").forEach((a) => {
 // ---------- Formulario de pedido ----------
 const form = document.getElementById("orderForm");
 const error = document.getElementById("formError");
-const zonaLabel = document.querySelector(".js-zona");
+const camposDelivery = document.querySelectorAll(".js-zona");
 
 // Fecha mínima permitida = hoy + DIAS_MINIMOS
 const fechaInput = form.fecha;
@@ -31,7 +31,7 @@ fechaInput.min = `${min.getFullYear()}-${pad(min.getMonth() + 1)}-${pad(min.getD
 // Mostrar la zona solo si es delivery
 form.querySelectorAll('input[name="entrega"]').forEach((r) =>
   r.addEventListener("change", () => {
-    zonaLabel.classList.toggle("is-hidden", form.entrega.value !== "Delivery");
+    camposDelivery.forEach((c) => c.classList.toggle("is-hidden", form.entrega.value !== "Delivery"));
   })
 );
 
@@ -55,6 +55,8 @@ form.addEventListener("submit", (e) => {
     return (error.textContent = `Los pedidos se hacen con mínimo ${DIAS_MINIMOS} días de anticipación.`);
   if (datos.entrega === "Delivery" && !datos.zona)
     return (error.textContent = "Elige tu zona para el delivery.");
+  if (datos.entrega === "Delivery" && datos.zona.startsWith("Caracas") && !datos.sector.trim())
+    return (error.textContent = "Escribe tu sector en Caracas para calcular el delivery.");
 
   const lineas = [
     `¡Hola Wini! 🍓 Soy *${datos.nombre.trim()}* y quiero hacer un pedido:`,
@@ -63,7 +65,8 @@ form.addEventListener("submit", (e) => {
     datos.personas && `👥 *Personas:* ${datos.personas}`,
     `📅 *Fecha:* ${formatearFecha(datos.fecha)}`,
     datos.detalle.trim() && `✏️ *Detalle:* ${datos.detalle.trim()}`,
-    `🛵 *Entrega:* ${datos.entrega}${datos.entrega === "Delivery" ? ` – ${datos.zona}` : ""}`,
+    `🛵 *Entrega:* ${datos.entrega}${datos.entrega === "Delivery" ? ` – ${datos.zona.replace(" (indicar sector)", "")}` : ""}`,
+    datos.entrega === "Delivery" && datos.sector.trim() && `📍 *Sector:* ${datos.sector.trim()}`,
     `💳 *Pago:* ${datos.pago}`,
   ].filter(Boolean);
 

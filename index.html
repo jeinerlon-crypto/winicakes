@@ -6,6 +6,25 @@
   <title>Wini Cakes · Tortas personalizadas y quesillos</title>
   <meta name="description" content="Tortas personalizadas y quesillos hechos en casa. Delivery en los Valles del Tuy y Caracas. Pedidos por WhatsApp.">
   <meta name="theme-color" content="#B3264A">
+
+  <!-- Ícono de la pestaña (favicon) -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, TikTok...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://winicakes.netlify.app/">
+  <meta property="og:site_name" content="Wini Cakes">
+  <meta property="og:title" content="Wini Cakes · Tortas personalizadas y quesillos">
+  <meta property="og:description" content="Hechos en casa con cariño. Delivery en moto en los Valles del Tuy y Caracas. Haz tu pedido por WhatsApp.">
+  <meta property="og:image" content="https://winicakes.netlify.app/img/og-wini-cakes.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wini Cakes: torta decorada con rosas lilas">
+  <meta property="og:locale" content="es_VE">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -149,6 +168,10 @@
               <option>Caracas (indicar sector)</option>
             </optgroup>
           </select>
+        </label>
+
+        <label class="js-zona">Sector o punto de referencia
+          <input type="text" name="sector" autocomplete="address-level3" placeholder="Ej: Urb. Las Brisas, cerca de la plaza">
         </label>
 
         <fieldset>
