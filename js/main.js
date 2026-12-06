@@ -9,6 +9,9 @@ const DIAS_MINIMOS = 3; // anticipación mínima para pedidos
 const waLink = (texto) =>
   `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 
+document.documentElement.classList.add("js");
+const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 // Botones de "escribir por WhatsApp" con un saludo simple
 document.querySelectorAll(".js-wa-simple").forEach((a) => {
   a.href = waLink("¡Hola Wini! 👋 Vi tu página y quiero información para un pedido.");
@@ -71,4 +74,125 @@ form.addEventListener("submit", (e) => {
   ].filter(Boolean);
 
   window.open(waLink(lineas.join("\n")), "_blank", "noopener");
+  document.getElementById("formOk").hidden = false;
+  lanzarConfeti();
 });
+
+
+// ==========================================================
+// Aparición suave al bajar
+// ==========================================================
+const animables = document.querySelectorAll(".reveal, .reveal-steps");
+if ("IntersectionObserver" in window && !reducirMovimiento) {
+  const obs = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+  animables.forEach((el) => obs.observe(el));
+} else {
+  animables.forEach((el) => el.classList.add("is-visible"));
+}
+
+// ==========================================================
+// Galería deslizable
+// ==========================================================
+const track = document.querySelector(".gallery__track");
+if (track) {
+  const items = [...track.children];
+  const dotsBox = document.querySelector(".gallery__dots");
+  const [prev, next] = document.querySelectorAll(".gallery__arrow");
+  items.forEach(() => dotsBox.appendChild(document.createElement("span")));
+  const dots = [...dotsBox.children];
+
+  const actual = () => {
+    const centro = track.scrollLeft + track.clientWidth / 2;
+    let mejor = 0, dist = Infinity;
+    items.forEach((it, i) => {
+      const d = Math.abs(it.offsetLeft + it.offsetWidth / 2 - centro);
+      if (d < dist) { dist = d; mejor = i; }
+    });
+    return mejor;
+  };
+  const galeria = document.querySelector(".gallery");
+  const pintar = () => {
+    galeria.classList.toggle("is-static", track.scrollWidth <= track.clientWidth + 4);
+    const i = actual();
+    dots.forEach((d, j) => d.classList.toggle("is-active", i === j));
+    prev.disabled = track.scrollLeft < 8;
+    next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+  };
+  const ir = (i) => {
+    const it = items[Math.max(0, Math.min(items.length - 1, i))];
+    track.scrollTo({ left: it.offsetLeft - (track.clientWidth - it.offsetWidth) / 2, behavior: reducirMovimiento ? "auto" : "smooth" });
+  };
+  prev.addEventListener("click", () => ir(actual() - 1));
+  next.addEventListener("click", () => ir(actual() + 1));
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); ir(actual() + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); ir(actual() - 1); }
+  });
+  let t;
+  track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(pintar, 60); }, { passive: true });
+  window.addEventListener("resize", pintar);
+  pintar();
+}
+
+// ==========================================================
+// Barra fija de pedido (celular): aparece al pasar la portada
+// y se esconde cuando el formulario está en pantalla
+// ==========================================================
+const barra = document.querySelector(".order-bar");
+const portada = document.querySelector(".hero__actions");
+const seccionPedido = document.getElementById("pedido");
+if (barra && "IntersectionObserver" in window) {
+  let pasoPortada = false, enPedido = false;
+  const actualizar = () => barra.classList.toggle("is-visible", pasoPortada && !enPedido);
+  new IntersectionObserver(([e]) => { pasoPortada = !e.isIntersecting; actualizar(); }).observe(portada);
+  new IntersectionObserver(([e]) => { enPedido = e.isIntersecting; actualizar(); }, { threshold: 0.1 }).observe(seccionPedido);
+}
+
+// ==========================================================
+// Botón de WhatsApp: late suave si pasan 12 s sin acción
+// ==========================================================
+const waFloat = document.querySelector(".wa-float");
+if (waFloat && !reducirMovimiento) setTimeout(() => waFloat.classList.add("is-pulsing"), 12000);
+
+// ==========================================================
+// Confeti al enviar el pedido (sin librerías)
+// ==========================================================
+function lanzarConfeti() {
+  if (reducirMovimiento) return;
+  const c = document.getElementById("confetti");
+  const ctx = c.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr; ctx.scale(dpr, dpr);
+  const colores = ["#B3264A", "#F7D6DC", "#8FC9A9", "#FFF9F4", "#8E1C3A"];
+  const piezas = Array.from({ length: 120 }, () => ({
+    x: innerWidth / 2 + (Math.random() - 0.5) * 80,
+    y: innerHeight * 0.75,
+    vx: (Math.random() - 0.5) * 11,
+    vy: -Math.random() * 15 - 6,
+    r: Math.random() * 6 + 3,
+    giro: Math.random() * Math.PI,
+    vg: (Math.random() - 0.5) * 0.3,
+    color: colores[(Math.random() * colores.length) | 0],
+    circulo: Math.random() < 0.4,
+  }));
+  const inicio = performance.now();
+  (function cuadro(ahora) {
+    const t = ahora - inicio;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    piezas.forEach((p) => {
+      p.vy += 0.35; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.giro += p.vg;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.giro);
+      ctx.globalAlpha = Math.max(0, 1 - t / 2600);
+      ctx.fillStyle = p.color;
+      if (p.circulo) { ctx.beginPath(); ctx.arc(0, 0, p.r / 1.6, 0, 7); ctx.fill(); }
+      else ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2);
+      ctx.restore();
+    });
+    if (t < 2600) requestAnimationFrame(cuadro);
+    else ctx.clearRect(0, 0, innerWidth, innerHeight);
+  })(inicio);
+}

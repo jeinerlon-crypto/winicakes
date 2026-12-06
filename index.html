@@ -25,10 +25,10 @@
   <meta property="og:image:alt" content="Wini Cakes: torta decorada con rosas lilas">
   <meta property="og:locale" content="es_VE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
@@ -57,10 +57,10 @@
   <main>
     <!-- ============ PRODUCTOS ============ -->
     <section class="section section--pink" id="productos">
-      <h2 class="section__title">Lo que horneo <span class="scribble">con cariño</span></h2>
+      <h2 class="section__title reveal">Lo que horneo <span class="scribble">con cariño</span></h2>
 
-      <div class="cards">
-        <article class="card">
+      <div class="cards cards--2">
+        <article class="card reveal">
           <div class="card__img">
             <img src="img/torta-corte.webp" alt="Torta cortada mostrando bizcocho esponjoso relleno de crema y fresas" loading="lazy" width="900" height="900">
           </div>
@@ -73,7 +73,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card reveal">
           <div class="card__img">
             <img src="img/quesillo.webp" alt="Quesillo con caramelo recién desmoldado" loading="lazy" width="900" height="900">
           </div>
@@ -86,8 +86,9 @@
           </div>
         </article>
 
-        <article class="card">
-          <div class="card__img card__img--postre" role="img" aria-label="Foto de postres (pendiente)">
+        <!-- Postres: se muestra cuando haya foto real (quitar el comentario)
+        <article class="card reveal">
+          <div class="card__img card__img- -postre" role="img" aria-label="Foto de postres (pendiente)">
             <span>Foto pronto 📸</span>
           </div>
           <div class="card__body">
@@ -98,13 +99,44 @@
             </ul>
           </div>
         </article>
+        -->
+      </div>
+    </section>
+
+    <!-- ============ GALERÍA ============ -->
+    <section class="section" id="galeria">
+      <h2 class="section__title reveal">Recién <span class="scribble">salidas</span> del horno</h2>
+      <div class="gallery reveal" aria-label="Galería de trabajos de Wini">
+        <div class="gallery__track" tabindex="0">
+          <figure class="gallery__item">
+            <img src="img/torta-lila-card.webp" alt="Torta con rosas lilas de crema" loading="lazy" width="1200" height="900">
+            <figcaption>Rosas de crema en lila</figcaption>
+          </figure>
+          <figure class="gallery__item">
+            <img src="img/torta-corte.webp" alt="Torta cortada con relleno de crema y fresas" loading="lazy" width="900" height="900">
+            <figcaption>Por dentro: bizcocho, crema y fresas</figcaption>
+          </figure>
+          <figure class="gallery__item">
+            <img src="img/quesillo.webp" alt="Quesillo con caramelo" loading="lazy" width="900" height="900">
+            <figcaption>Quesillo recién desmoldado</figcaption>
+          </figure>
+          <a class="gallery__item gallery__cta" href="#pedido">
+            <span class="gallery__cta-big">¿La próxima<br>es la tuya?</span>
+            <span class="btn btn--primary">Hacer mi pedido</span>
+          </a>
+        </div>
+        <div class="gallery__nav">
+          <button type="button" class="gallery__arrow" data-dir="-1" aria-label="Foto anterior">‹</button>
+          <div class="gallery__dots" aria-hidden="true"></div>
+          <button type="button" class="gallery__arrow" data-dir="1" aria-label="Foto siguiente">›</button>
+        </div>
       </div>
     </section>
 
     <!-- ============ CÓMO PEDIR ============ -->
-    <section class="section" id="como-pedir">
-      <h2 class="section__title">¿Cómo <span class="scribble">pido?</span></h2>
-      <ol class="steps">
+    <section class="section section--pink" id="como-pedir">
+      <h2 class="section__title reveal">¿Cómo <span class="scribble">pido?</span></h2>
+      <ol class="steps reveal-steps">
         <li><b>Escríbeme</b> con tu idea, la fecha y para cuántas personas.</li>
         <li><b>Te cotizo</b> y apartamos la fecha con un abono.</li>
         <li><b>Horneo</b> tu pedido fresquito para el día acordado.</li>
@@ -114,8 +146,8 @@
     </section>
 
     <!-- ============ FORMULARIO DE PEDIDO ============ -->
-    <section class="section section--pink" id="pedido">
-      <h2 class="section__title">Arma tu <span class="scribble">pedido</span></h2>
+    <section class="section" id="pedido">
+      <h2 class="section__title reveal">Arma tu <span class="scribble">pedido</span></h2>
       <p class="section__lead">Llena esto y se abre WhatsApp con tu mensaje listo. Así no se nos escapa ningún detalle.</p>
 
       <form class="order" id="orderForm" novalidate>
@@ -184,17 +216,49 @@
 
         <p class="form-error" id="formError" role="alert"></p>
         <button type="submit" class="btn btn--primary btn--full">Enviar pedido por WhatsApp</button>
+        <p class="form-ok" id="formOk" role="status" hidden>🎉 ¡Listo! Se abrió WhatsApp con tu pedido. Solo dale <b>enviar</b>.</p>
       </form>
+    </section>
+
+    <!-- ============ PREGUNTAS FRECUENTES ============ -->
+    <section class="section section--pink" id="preguntas">
+      <h2 class="section__title reveal">Preguntas <span class="scribble">frecuentes</span></h2>
+      <div class="faq">
+        <details class="reveal">
+          <summary>¿Con cuánta anticipación debo pedir?</summary>
+          <p>Las tortas personalizadas, con mínimo <b>3 días</b>. Para fechas especiales (diciembre, Día de las Madres) mientras antes mejor, porque los cupos se llenan.</p>
+        </details>
+        <details class="reveal">
+          <summary>¿Cómo aparto mi pedido?</summary>
+          <p>Después de cotizar, apartamos la fecha con un <b>abono</b>. Te indico el monto y los datos de Pago Móvil por WhatsApp.</p>
+        </details>
+        <details class="reveal">
+          <summary>¿Puedo mandar una foto de referencia?</summary>
+          <p>¡Claro! Envíame por WhatsApp la foto o la idea, los colores y el tema. Te digo qué se puede hacer y te propongo opciones.</p>
+        </details>
+        <details class="reveal">
+          <summary>¿Hasta dónde llega el delivery?</summary>
+          <p>Llevamos en moto a los <b>Valles del Tuy</b> (Charallave, Cúa, Ocumare, Santa Teresa, Santa Lucía y Yare) y a <b>Caracas</b>. El costo depende de la zona y te lo digo al cotizar. También puedes retirarlo.</p>
+        </details>
+        <details class="reveal">
+          <summary>¿Cómo conservo la torta o el quesillo?</summary>
+          <p>Guárdalos en la nevera. Sácalos unos 20 a 30 minutos antes de servir para que estén en su punto.</p>
+        </details>
+        <details class="reveal">
+          <summary>¿Tienes opciones especiales?</summary>
+          <p>Si necesitas algo sin un ingrediente en particular, escríbeme antes de pedir y te digo qué puedo preparar.</p>
+        </details>
+      </div>
     </section>
 
     <!-- ============ ENTREGAS Y PAGOS ============ -->
     <section class="section" id="info">
       <div class="info">
-        <div class="info__box">
+        <div class="info__box reveal">
           <h3>🛵 Delivery</h3>
           <p>Llevamos tu pedido en moto a los <b>Valles del Tuy</b> y <b>Caracas</b>. El costo depende de la zona, te lo digo al cotizar.</p>
         </div>
-        <div class="info__box">
+        <div class="info__box reveal">
           <h3>💳 Pagos</h3>
           <p><b>Pago Móvil</b> y <b>efectivo</b>. Los datos para el Pago Móvil te los envío por WhatsApp al confirmar el pedido.</p>
         </div>
@@ -212,6 +276,13 @@
     </div>
     <p class="footer__small">Hecho con amor en los Valles del Tuy 🍓</p>
   </footer>
+
+  <nav class="order-bar" aria-label="Pedido rápido">
+    <a href="#pedido" class="btn btn--primary">Arma tu pedido</a>
+    <a href="#" class="btn btn--ghost js-wa-simple">WhatsApp</a>
+  </nav>
+
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 
   <a href="#" class="wa-float js-wa-simple" aria-label="Escribir por WhatsApp">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.4 16 26.4zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.1 2.9 1.1 3.5.9 4.1.9.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.3-.3-.4-.7-.5z"/></svg>

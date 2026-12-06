@@ -1,6 +1,13 @@
 /* ==========================================================
    Wini Cakes — paleta "Frutos rojos", estilo artesanal
    ========================================================== */
+/* Letras alojadas en la propia página (sin depender de Google Fonts) */
+@font-face { font-family: "Caveat"; font-weight: 700; font-display: swap; src: url(../fonts/caveat-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 700; font-display: swap; src: url(../fonts/fraunces-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 400; font-display: swap; src: url(../fonts/nunito-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 600; font-display: swap; src: url(../fonts/nunito-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 700; font-display: swap; src: url(../fonts/nunito-latin-700-normal.woff2) format("woff2"); }
+
 :root {
   --frambuesa: #B3264A;
   --frambuesa-osc: #8E1C3A;
@@ -136,6 +143,7 @@ a { color: inherit; }
   text-align: center;
 }
 .scribble {
+  margin: 0 .12em;
   font-family: var(--f-mano);
   color: var(--frambuesa);
   font-size: 1.2em;
@@ -239,7 +247,7 @@ a { color: inherit; }
 .order label, .order legend { display: grid; gap: .35rem; font-weight: 700; font-size: .95rem; }
 .order fieldset { border: 0; }
 .order legend { margin-bottom: .4rem; }
-.row { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+.row { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; align-items: end; }
 
 input, select, textarea {
   font: 400 1rem var(--f-texto);
@@ -317,6 +325,129 @@ textarea { resize: vertical; }
   .info { grid-template-columns: 1fr 1fr; }
 }
 
+/* ==========================================================
+   MEJORAS DE EXPERIENCIA
+   ========================================================== */
+
+/* ---------- Aparición suave al bajar ---------- */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+.js .card.reveal.is-visible:nth-child(odd)  { transform: rotate(-.6deg); }
+.js .card.reveal.is-visible:nth-child(even) { transform: rotate(.6deg); }
+.js .card.reveal:nth-child(2) { transition-delay: .12s; }
+
+/* pasos que se van marcando uno tras otro */
+.js .reveal-steps li { opacity: 0; transform: translateX(-18px); transition: opacity .5s ease, transform .5s ease; }
+.js .reveal-steps.is-visible li { opacity: 1; transform: none; }
+.js .reveal-steps.is-visible li:nth-child(2) { transition-delay: .15s; }
+.js .reveal-steps.is-visible li:nth-child(3) { transition-delay: .3s; }
+.js .reveal-steps.is-visible li:nth-child(4) { transition-delay: .45s; }
+.js .reveal-steps li::before { transition: transform .4s cubic-bezier(.3,1.6,.5,1) .2s; }
+
+/* ---------- Productos: ahora 2 tarjetas ---------- */
+@media (min-width: 760px) {
+  .cards--2 { grid-template-columns: repeat(2, minmax(0, 380px)); justify-content: center; gap: 2rem; }
+}
+
+/* ---------- Galería deslizable ---------- */
+.gallery { position: relative; }
+.gallery__track {
+  display: flex; gap: 1rem;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding: .5rem 1.25rem 1.25rem; margin: 0 -1.25rem;
+  scrollbar-width: none;
+}
+.gallery__track::-webkit-scrollbar { display: none; }
+.gallery__track:focus-visible { outline: 3px dashed var(--menta); outline-offset: -3px; }
+.gallery__item {
+  flex: 0 0 78%; max-width: 360px; scroll-snap-align: center;
+  background: #fff; border: 2px solid var(--frambuesa); border-radius: var(--radio);
+  overflow: hidden; box-shadow: var(--sombra); margin: 0;
+}
+.gallery__item img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.gallery__item figcaption { padding: .7rem 1rem .9rem; font: 700 1.35rem/1.1 var(--f-mano); color: var(--frambuesa-osc); }
+.gallery__cta {
+  display: grid; place-items: center; align-content: center; gap: 1.2rem;
+  text-align: center; text-decoration: none; padding: 2rem 1rem;
+  background: var(--rosa); border-style: dashed; aspect-ratio: auto; min-height: 100%;
+}
+.gallery__cta-big { font: 700 2.3rem/1 var(--f-mano); color: var(--frambuesa); }
+.gallery__nav { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.gallery__arrow {
+  width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  border: 2px solid var(--frambuesa); background: var(--hueso); color: var(--frambuesa);
+  font: 700 1.6rem/1 var(--f-texto); cursor: pointer;
+}
+.gallery__arrow:disabled { opacity: .35; cursor: default; }
+.gallery__dots { display: flex; gap: .45rem; }
+.gallery__dots span { width: .6rem; height: .6rem; border-radius: 50%; background: #E8B8C3; transition: background .2s, transform .2s; }
+.gallery__dots span.is-active { background: var(--frambuesa); transform: scale(1.3); }
+@media (min-width: 760px) {
+  .gallery__track { margin: 0; padding: .5rem .25rem 1.25rem; }
+  .gallery__item { flex: 1 1 0; min-width: 0; max-width: none; }
+}
+.gallery.is-static .gallery__nav { display: none; }
+
+/* ---------- Preguntas frecuentes ---------- */
+.faq { max-width: 720px !important; display: grid; gap: .8rem; }
+.faq details {
+  background: var(--hueso); border: 2px solid var(--frambuesa); border-radius: var(--radio);
+  box-shadow: 0 4px 0 rgba(179, 38, 74, .12); overflow: hidden;
+}
+.faq summary {
+  list-style: none; cursor: pointer; position: relative;
+  padding: 1rem 3.2rem 1rem 1.2rem; font-weight: 700;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+"; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+  width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  display: grid; place-items: center; font: 700 1.3rem/1 var(--f-texto);
+  background: var(--rosa); color: var(--frambuesa); transition: transform .25s, background .25s;
+}
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); background: var(--menta); color: var(--tinta); }
+.faq summary:focus-visible { outline: 3px dashed var(--menta); outline-offset: -4px; }
+.faq details p { padding: 0 1.2rem 1.1rem; color: var(--tinta-suave); }
+.faq details[open] p { animation: abrir .3s ease; }
+@keyframes abrir { from { opacity: 0; transform: translateY(-6px); } }
+
+/* ---------- Confirmación del formulario ---------- */
+.form-ok {
+  background: var(--menta); color: var(--tinta); font-weight: 700;
+  padding: .8rem 1rem; border-radius: 12px; text-align: center;
+  animation: abrir .35s ease;
+}
+
+/* ---------- Confeti ---------- */
+.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+/* ---------- Detalles con vida ---------- */
+.sticker { animation: balanceo 3.5s ease-in-out infinite; }
+@keyframes balanceo { 0%, 100% { transform: rotate(12deg); } 50% { transform: rotate(4deg) scale(1.04); } }
+.wa-float.is-pulsing { animation: latido 1.8s ease-in-out infinite; }
+@keyframes latido { 0%, 100% { box-shadow: 0 4px 0 #5E9C7B, 0 0 0 0 rgba(143, 201, 169, .6); } 50% { box-shadow: 0 4px 0 #5E9C7B, 0 0 0 14px rgba(143, 201, 169, 0); } }
+
+/* ---------- Barra fija de pedido (solo celular) ---------- */
+.order-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: .6rem;
+  padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom));
+  background: rgba(255, 249, 244, .94);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-top: 2px solid var(--rosa);
+  transform: translateY(110%); transition: transform .35s ease;
+}
+.order-bar.is-visible { transform: none; }
+.order-bar .btn { text-align: center; padding: .75rem .5rem; }
+@media (max-width: 759px) {
+  .wa-float { display: none; }      /* en celular la barra reemplaza al botón flotante */
+  .footer { padding-bottom: 7rem; }
+}
+@media (min-width: 760px) {
+  .order-bar { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; scroll-behavior: auto !important; }
+  * { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
+  .js .reveal, .js .reveal-steps li { opacity: 1 !important; transform: none !important; }
 }
