@@ -390,6 +390,8 @@ textarea { resize: vertical; }
   .gallery__item { flex: 1 1 0; min-width: 0; max-width: none; }
 }
 .gallery.is-static .gallery__nav { display: none; }
+.gallery__more { text-align: center; margin-top: 1rem; }
+.gallery__more a { font-weight: 700; color: var(--frambuesa-osc); text-decoration-color: var(--menta); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 
 /* ---------- Preguntas frecuentes ---------- */
 .faq { max-width: 720px !important; display: grid; gap: .8rem; }
