@@ -7,11 +7,14 @@ const WHATSAPP = "584241388244";
 const DIAS_MINIMOS = 3; // anticipación mínima para pedidos
 
 // Precio de referencia del delivery ("desde"). Escribe solo el número.
-// Mientras quede en null, la página dice "te lo confirmo al cotizar".
+//   0     -> la página dice "gratis"
+//   null  -> la página dice "te lo confirmo al cotizar"
+// condicionGratis: texto opcional, ej: "en tortas y quesillos enteros" (o null)
 const DELIVERY = {
   moneda: "$",
-  vallesDelTuy: null, // ej: 2
-  caracas: null,      // ej: 8
+  vallesDelTuy: 0,    // gratis
+  caracas: null,      // ej: 5
+  condicionGratis: null,
 };
 
 const waLink = (texto) =>
@@ -48,22 +51,34 @@ form.querySelectorAll('input[name="entrega"]').forEach((r) =>
 
 // ---------- Precio del delivery ----------
 const precio = (n) => (n == null ? null : `${DELIVERY.moneda}${n}`);
+const condicion = DELIVERY.condicionGratis ? ` ${DELIVERY.condicionGratis}` : "";
+const tramo = (n, lugar) => (n === 0 ? `gratis en ${lugar}${condicion}` : `desde ${precio(n)} en ${lugar}`);
 const hayPrecios = DELIVERY.vallesDelTuy != null || DELIVERY.caracas != null;
 if (hayPrecios) {
   const partes = [];
-  if (DELIVERY.vallesDelTuy != null) partes.push(`desde ${precio(DELIVERY.vallesDelTuy)} en los Valles del Tuy`);
-  if (DELIVERY.caracas != null) partes.push(`desde ${precio(DELIVERY.caracas)} en Caracas`);
-  const texto = `Delivery ${partes.join(" y ")}. El monto exacto depende del sector.`;
+  if (DELIVERY.vallesDelTuy != null) partes.push(tramo(DELIVERY.vallesDelTuy, "los Valles del Tuy"));
+  if (DELIVERY.caracas != null) partes.push(tramo(DELIVERY.caracas, "Caracas"));
+  const pendiente = DELIVERY.caracas == null ? " A Caracas te confirmo el costo al cotizar."
+    : DELIVERY.vallesDelTuy == null ? " A los Valles te confirmo el costo al cotizar." : "";
+  const texto = `Delivery ${partes.join(" y ")}.${pendiente}`;
   document.querySelectorAll(".js-delivery-texto").forEach((el) => (el.textContent = texto));
+}
+// Portada: destacar el delivery gratis
+const zonaPortada = document.querySelector(".hero__zone");
+if (zonaPortada && DELIVERY.vallesDelTuy === 0) {
+  zonaPortada.innerHTML = "📍 Valles del Tuy y Caracas · 🛵 <b>Delivery gratis en los Valles</b>";
 }
 const hint = document.getElementById("deliveryHint");
 form.zona.addEventListener("change", () => {
   const z = form.zona.value;
   if (!z) return (hint.textContent = "");
   const n = z.startsWith("Caracas") ? DELIVERY.caracas : DELIVERY.vallesDelTuy;
+  const lugar = z.replace(" (indicar sector)", "");
   hint.textContent = n == null
     ? "🛵 El costo del delivery te lo confirmo al cotizar."
-    : `🛵 Delivery a ${z.replace(" (indicar sector)", "")}: desde ${precio(n)}`;
+    : n === 0
+      ? `🛵 ¡Delivery gratis a ${lugar}!${condicion ? " (" + DELIVERY.condicionGratis + ")" : ""}`
+      : `🛵 Delivery a ${lugar}: desde ${precio(n)}`;
 });
 
 const formatearFecha = (iso) => {
@@ -96,7 +111,7 @@ form.addEventListener("submit", (e) => {
     datos.personas && `👥 *Personas:* ${datos.personas} (aprox.)`,
     `📅 *Fecha:* ${formatearFecha(datos.fecha)}`,
     datos.detalle.trim() && `✏️ *Detalle:* ${datos.detalle.trim()}`,
-    `🛵 *Entrega:* ${datos.entrega}${datos.entrega === "Delivery" ? ` – ${datos.zona.replace(" (indicar sector)", "")}` : ""}`,
+    `🛵 *Entrega:* ${datos.entrega}${datos.entrega === "Delivery" ? ` – ${datos.zona.replace(" (indicar sector)", "")}${!datos.zona.startsWith("Caracas") && DELIVERY.vallesDelTuy === 0 ? " (gratis)" : ""}` : ""}`,
     datos.entrega === "Delivery" && datos.sector.trim() && `📍 *Sector:* ${datos.sector.trim()}`,
     `💳 *Pago:* ${datos.pago}`,
   ].filter(Boolean);

@@ -98,6 +98,7 @@ a { color: inherit; }
 }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .hero__zone { margin-top: 1.2rem; font-weight: 600; color: var(--tinta-suave); font-size: .95rem; }
+.hero__zone b { color: var(--frambuesa); font-weight: 700; }
 
 .hero__art { position: relative; width: min(78vw, 340px); margin: 0 auto; order: -1; }
 .hero__circle {
